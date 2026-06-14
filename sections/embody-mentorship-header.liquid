@@ -1,0 +1,171 @@
+{{ 'embody-mentorship.css' | asset_url | stylesheet_tag }}
+
+<header class="mc-site-header" id="mc-site-header-{{ section.id }}">
+  <div class="mc-site-header__inner">
+    <a class="mc-site-header__brand" href="{{ section.settings.brand_link | default: routes.root_url }}" aria-label="{{ section.settings.brand_text | escape }}">
+      <span class="mc-site-header__brand-mark" aria-hidden="true"><span></span></span>
+      <span class="mc-site-header__brand-text">{{ section.settings.brand_text | escape }}</span>
+    </a>
+
+    <nav class="mc-site-header__nav" aria-label="Primary navigation">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'nav_link' -%}
+          <a class="mc-site-header__nav-link" href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+            {{ block.settings.label | escape }}
+            {%- if block.settings.show_caret -%}<span class="mc-site-header__caret" aria-hidden="true"></span>{%- endif -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    <div class="mc-site-header__right">
+      {%- if section.settings.therapist_label != blank -%}
+        <a class="mc-site-header__therapist" href="{{ section.settings.therapist_link | default: '#' }}">
+          {{ section.settings.therapist_label | escape }}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.show_icons -%}
+        <div class="mc-site-header__icons" aria-label="Header actions">
+          <a class="mc-site-header__icon" href="{{ section.settings.email_link | default: '#' }}" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M4 6.5h16v11H4z" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </a>
+          <a class="mc-site-header__icon" href="{{ routes.cart_url }}" aria-label="Cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M7 8h10l-.7 11H7.7L7 8Z" />
+              <path d="M9 8a3 3 0 0 1 6 0" />
+            </svg>
+            {%- if cart.item_count > 0 -%}
+              <span class="mc-site-header__cart-count">{{ cart.item_count }}</span>
+            {%- endif -%}
+          </a>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.login_label != blank -%}
+        <a class="mc-site-header__login" href="{{ section.settings.login_link | default: routes.account_login_url }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.2" />
+            <path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" />
+          </svg>
+          {{ section.settings.login_label | escape }}
+          <span class="mc-site-header__caret" aria-hidden="true"></span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <button class="mc-site-header__mobile-toggle" type="button" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Mentorship header",
+  "tag": "section",
+  "class": "mc-header-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand text",
+      "default": "The Embody Lab"
+    },
+    {
+      "type": "url",
+      "id": "brand_link",
+      "label": "Brand link"
+    },
+    {
+      "type": "text",
+      "id": "therapist_label",
+      "label": "Therapist link label",
+      "default": "Find a therapist"
+    },
+    {
+      "type": "url",
+      "id": "therapist_link",
+      "label": "Therapist link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icons",
+      "label": "Show email and cart icons",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "email_link",
+      "label": "Email icon link"
+    },
+    {
+      "type": "text",
+      "id": "login_label",
+      "label": "Login label",
+      "default": "Log in"
+    },
+    {
+      "type": "url",
+      "id": "login_link",
+      "label": "Login link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Navigation link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Menu item"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_caret",
+          "label": "Show dropdown caret",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mentorship header",
+      "blocks": [
+        {
+          "type": "nav_link",
+          "settings": {
+            "label": "Certificates",
+            "show_caret": true
+          }
+        },
+        {
+          "type": "nav_link",
+          "settings": {
+            "label": "Courses",
+            "show_caret": true
+          }
+        },
+        {
+          "type": "nav_link",
+          "settings": {
+            "label": "Membership",
+            "show_caret": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

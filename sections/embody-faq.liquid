@@ -1,0 +1,213 @@
+{{ 'embody-mentorship.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="mc-faq-{{ section.id }}"
+  class="mcfq-faq"
+  style="--mcfq-bg: {{ section.settings.background_color }}; --mcfq-text: {{ section.settings.text_color }}; --mcfq-muted: {{ section.settings.muted_text_color }}; --mcfq-accent: {{ section.settings.accent_color }}; --mcfq-border: {{ section.settings.border_color }}; --mcfq-padding-top: {{ section.settings.padding_top }}px; --mcfq-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="mc-container mcfq-faq__container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mc-eyebrow mcfq-faq__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="mcfq-faq__headline">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="mcfq-faq__list">
+        {%- for block in section.blocks -%}
+          <details class="mcfq-faq__item" {{ block.shopify_attributes }}>
+            <summary class="mcfq-faq__q">
+              <span>{{ block.settings.question | escape }}</span>
+              <span class="mcfq-faq__icon" aria-hidden="true"></span>
+            </summary>
+
+            {%- if block.settings.answer != blank -%}
+              <div class="mcfq-faq__a">
+                {{ block.settings.answer }}
+              </div>
+            {%- endif -%}
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Mentorship FAQ",
+  "tag": "section",
+  "class": "mc-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions you might be holding."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FDFAF4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#14202E"
+    },
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Answer text color",
+      "default": "#4A5568"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#C78A5C"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Divider color",
+      "default": "#EDE8DA"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 40,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What are the dates & times of the Mentorship Circle?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Tuesday, June 23 — 2pm to 3:30pm ET. More dates will be announced. Faculty will be announced at the beginning of each month at the latest.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mentorship FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What are the dates & times of the Mentorship Circle?",
+            "answer": "<p>Tuesday, June 23 — 2pm to 3:30pm ET (Faculty: Dr. Scott Lyons)</p><p>Tuesday, July 28 — 2pm to 3:30pm ET</p><p>Tuesday, August 25 — 2pm to 3:30pm ET</p><p>Tuesday, September 29 — 2pm to 3:30pm ET</p><p>More dates to be announced. Faculty will be announced at the beginning of each month at the latest.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will each faculty member be live every month?",
+            "answer": "<p>Our faculty rotates monthly — sometimes one guest faculty member, sometimes two. We cannot guarantee which faculty will be present in any given session. Faculty will be announced at the beginning of each month at the latest. The names listed above represent a sample of who is joining in the near future, and more faculty will be added to the rotation over time.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "I already have so many trainings I haven't fully integrated.",
+            "answer": "<p>That's exactly why this exists. This is not another training. It is the integration layer — the place where the trainings you've already done finally land in your body, your cases, and your practice.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if my case doesn't get selected?",
+            "answer": "<p>Selection ensures faculty can hold each case with the depth it deserves. But the value is not contingent on being selected. Watching faculty work with another practitioner's case is often where the deepest learning happens.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How is this different from local supervision?",
+            "answer": "<p>Local supervision is essential, and this does not replace it. What this offers is the layer most local supervision cannot: senior faculty at the leading edge of somatic and trauma-informed work, with clinicians whose books are on your shelf.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "I'm not sure I'm 'advanced' enough.",
+            "answer": "<p>You don't need to be advanced. You need to be serious. We hold a range of experience levels intentionally, because seasoned and newer practitioners sharpen each other in ways homogeneous groups never can.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are sessions confidential?",
+            "answer": "<p>Yes. Case submissions follow standard de-identification practice. Recordings are accessible only to active members and only for the three-month window.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if it isn't right for me?",
+            "answer": "<p>You can pause or cancel your membership at any time. We'd rather have members who actively choose this each month than members who feel obligated.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if I am already a member of the Therapist Directory?",
+            "answer": "<p>We are working on a way to merge your accounts automatically, but in the meantime, please email us at info@theembodylab.com after your purchase and we will merge your accounts and remove any future recurring subscriptions for the Therapist Directory. Please note, no refunds will be given. If you cancel your Mentorship Circle membership, your listing will also be removed including your Therapist Directory membership. You will have to enroll in the Therapist Directory again, separately.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if I am already an Embody Lab member?",
+            "answer": "<p>We deeply appreciate your ongoing support and your commitment to this work. The Mentorship Circle is a separate membership level — it is not included in your existing Embody Lab membership, and the two memberships will remain separate. If you have questions about your current membership, please reach out to us at info@theembodylab.com.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

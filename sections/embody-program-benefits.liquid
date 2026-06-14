@@ -1,0 +1,210 @@
+{{ 'embody-mentorship.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="mc-program-{{ section.id }}"
+  class="mc-includes"
+  style="--mci-bg: {{ section.settings.background_color }}; --mci-text: {{ section.settings.text_color }}; --mci-accent: {{ section.settings.accent_color }}; --mci-border: {{ section.settings.border_color }}; --mci-padding-top: {{ section.settings.padding_top }}px; --mci-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="mc-container mci-incl__container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mc-eyebrow mci-incl__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="mci-incl__headline">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="mci-incl__list">
+        {%- for block in section.blocks -%}
+          <article class="mci-incl__item" {{ block.shopify_attributes }}>
+            <div class="mci-incl__item-num" aria-hidden="true">
+              {{ forloop.index }}
+            </div>
+
+            <div class="mci-incl__item-body">
+              {%- if block.settings.tag != blank -%}
+                <span class="mci-incl__item-tag">{{ block.settings.tag | escape }}</span>
+              {%- endif -%}
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="mci-incl__item-title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <div class="mci-incl__item-desc">{{ block.settings.description }}</div>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.button_text != blank -%}
+      <div class="mci-incl__cta">
+        <a class="mci-incl__btn" href="{{ section.settings.button_link }}">
+          {{ section.settings.button_text | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Program benefits",
+  "tag": "section",
+  "class": "mc-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Inside the Program"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What you receive as a mentorship member."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Join the Circle"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "#mc-hero"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#142333"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#C98552"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Divider color",
+      "default": "#334355"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 40,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "Monthly · 90 min"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "Monthly 90-Minute Live Case Supervision"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Each month, a structured 90-minute supervision session led by Dr. Scott Lyons with rotating guest faculty including Dr. Bessel van der Kolk, Dr. Arielle Schwartz, and Kai Cheng Thom.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Program benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "tag": "Monthly · 90 min",
+            "title": "Monthly 90-Minute Live Case Supervision",
+            "description": "<p>Each month, a structured 90-minute supervision session led by Dr. Scott Lyons with rotating guest faculty including Dr. Bessel van der Kolk, Dr. Arielle Schwartz, and Kai Cheng Thom. Submit your cases through a private form opening one week before each session.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "tag": "Quarterly",
+            "title": "Quarterly Mentorship Conversation",
+            "description": "<p>Four times a year, an open hour with the faculty — not for case work, but for the mentorship itself. The arc of your practice. How to sustain this work over decades. Come connect with the people who are now yours.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "tag": "Public credibility",
+            "title": "Listing in The Embody Lab Practitioner Directory",
+            "description": "<p>A public listing in our official directory with the formal designation that you are an actively mentored practitioner of The Embody Lab faculty — visible to clients, colleagues, and referral partners. Included is a Therapist Directory membership ($24.95/month value). *Premium Listing feature anticipated to be available late June 2026.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "tag": "On-demand",
+            "title": "A Recorded Somatic Therapy Session with Dr. Scott Lyons",
+            "description": "<p>A full somatic therapy session captured for study — pacing, attunement, intervention, repair. Watch the work at the level of nuance you cannot get from any textbook or lecture.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "tag": "3-month access",
+            "title": "Three-Month Access to Session Recordings",
+            "description": "<p>Each supervision is recorded and available on replay for three months — so you can return to the moments that mattered and integrate at the pace your nervous system allows.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

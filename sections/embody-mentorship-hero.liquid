@@ -1,0 +1,460 @@
+{{ 'embody-mentorship.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign mc_product = section.settings.product
+
+  if mc_product == blank and section.settings.product_handle != blank
+    assign mc_product = all_products[section.settings.product_handle]
+  endif
+
+  assign has_product = false
+  assign has_media = false
+  assign plan_cards_count = 0
+
+  if mc_product != blank and mc_product.variants.size > 0
+    assign has_product = true
+  endif
+
+  if section.settings.image != blank
+    assign has_media = true
+  endif
+-%}
+
+<section
+  class="mch-hero"
+  id="mc-hero-{{ section.id }}"
+  style="--mch-bg: {{ section.settings.background_color }}; --mch-padding-top: {{ section.settings.padding_top }}px; --mch-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="mch-hero__inner mc-container {% unless has_media %}mch-hero__inner--no-media{% endunless %}">
+    <div class="mch-hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="mc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="mch-hero__headline">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.subheading != blank -%}
+        <div class="mch-hero__sub">{{ section.settings.subheading }}</div>
+      {%- endif -%}
+
+      <div class="mch-hero__plans" id="mc-plans-{{ section.id }}" aria-label="Choose a payment plan">
+        {%- if has_product -%}
+          {%- liquid
+            assign rendered_monthly = false
+            assign rendered_quarterly = false
+          -%}
+
+          {%- for variant in mc_product.variants -%}
+            {%- for allocation in variant.selling_plan_allocations -%}
+              {%- liquid
+                assign plan = allocation.selling_plan
+                assign plan_frequency_text = ''
+
+                for option in plan.options
+                  assign plan_frequency_text = plan_frequency_text | append: ' ' | append: option.value
+                endfor
+
+                assign plan_key = plan.name | append: ' ' | append: plan_frequency_text | append: ' ' | append: variant.title | downcase
+                assign is_monthly = false
+                assign is_quarterly = false
+                assign should_render = false
+                assign card_label = plan.name
+                assign card_period = ''
+                assign card_cta = section.settings.generic_plan_cta
+                assign card_style = 'light'
+                assign card_order_class = ''
+
+                if plan_key contains 'monthly' or plan_key contains '1 month' or plan_key contains '1 months' or plan_key contains 'every month'
+                  assign is_monthly = true
+                endif
+
+                if plan_key contains 'quarterly' or plan_key contains '3 month' or plan_key contains '3 months' or plan_key contains 'quarter'
+                  assign is_quarterly = true
+                endif
+
+                if is_monthly and rendered_monthly == false
+                  assign should_render = true
+                  assign rendered_monthly = true
+                  assign card_label = section.settings.monthly_label
+                  assign card_period = section.settings.monthly_period
+                  assign card_cta = section.settings.monthly_cta
+                  assign card_order_class = 'mch-plan--monthly'
+                elsif is_quarterly and rendered_quarterly == false
+                  assign should_render = true
+                  assign rendered_quarterly = true
+                  assign card_label = section.settings.quarterly_label
+                  assign card_period = section.settings.quarterly_period
+                  assign card_cta = section.settings.quarterly_cta
+                  assign card_style = 'dark'
+                  assign card_order_class = 'mch-plan--quarterly'
+                endif
+              -%}
+
+              {%- if should_render -%}
+                {%- assign plan_cards_count = plan_cards_count | plus: 1 -%}
+                <button
+                  type="button"
+                  class="mch-plan mch-plan--{{ card_style }} {{ card_order_class }}"
+                  data-mc-checkout-card
+                  data-variant-id="{{ variant.id }}"
+                  data-selling-plan-id="{{ plan.id }}"
+                  aria-label="{{ card_cta | escape }}"
+                >
+                  {%- if is_quarterly and section.settings.quarterly_badge != blank -%}
+                    <span class="mch-plan__badge">{{ section.settings.quarterly_badge | escape }}</span>
+                  {%- endif -%}
+
+                  <span class="mch-plan__label">{{ card_label | escape }}</span>
+                  <span class="mch-plan__price">
+                    {{ allocation.price | money_without_trailing_zeros }}
+                    {%- if card_period != blank -%}
+                      <span class="mch-plan__period">{{ card_period | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="mch-plan__cta" data-mc-card-cta>{{ card_cta | escape }}</span>
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if plan_cards_count == 0 -%}
+          <div class="mch-plan mch-plan--light mch-plan--monthly mch-plan--static">
+            <span class="mch-plan__label">{{ section.settings.monthly_label | escape }}</span>
+            <span class="mch-plan__price">
+              {{ section.settings.fallback_monthly_price | escape }}
+              <span class="mch-plan__period">{{ section.settings.monthly_period | escape }}</span>
+            </span>
+            <span class="mch-plan__cta">{{ section.settings.monthly_cta | escape }}</span>
+          </div>
+
+          <div class="mch-plan mch-plan--dark mch-plan--quarterly mch-plan--static">
+            {%- if section.settings.quarterly_badge != blank -%}
+              <span class="mch-plan__badge">{{ section.settings.quarterly_badge | escape }}</span>
+            {%- endif -%}
+            <span class="mch-plan__label">{{ section.settings.quarterly_label | escape }}</span>
+            <span class="mch-plan__price">
+              {{ section.settings.fallback_quarterly_price | escape }}
+              <span class="mch-plan__period">{{ section.settings.quarterly_period | escape }}</span>
+            </span>
+            <span class="mch-plan__cta">{{ section.settings.quarterly_cta | escape }}</span>
+          </div>
+
+          {%- if request.design_mode -%}
+            <p class="mch-hero__helper">
+              Select the Mentorship Circle product and make sure Shopify Subscriptions selling plans are attached. The plan cards become checkout buttons once selling plans are available.
+            </p>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.note != blank -%}
+        <p class="mch-hero__note">
+          <span class="mch-hero__dot" aria-hidden="true"></span>
+          {{ section.settings.note | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    {%- if has_media -%}
+      <div class="mch-hero__media">
+        {{
+          section.settings.image
+          | image_url: width: 1100
+          | image_tag:
+            class: 'mch-hero__img',
+            widths: '360, 520, 720, 900, 1100',
+            sizes: '(min-width: 900px) 42vw, 90vw',
+            loading: 'eager',
+            alt: section.settings.image_alt
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.sticky_button_text != blank -%}
+    <a href="#mc-plans-{{ section.id }}" class="mch-sticky-enroll" data-mc-sticky-enroll>
+      {{ section.settings.sticky_button_text | escape }}
+    </a>
+  {%- endif -%}
+</section>
+
+<script>
+  (() => {
+    const section = document.getElementById('mc-hero-{{ section.id }}');
+    if (!section) return;
+
+    const root = window.Shopify?.routes?.root || '{{ routes.root_url }}' || '/';
+    const route = (path) => `${root.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+    const checkoutUrl = route('checkout');
+    let isProcessing = false;
+
+    const setCardLoading = (card, isLoading) => {
+      const cta = card.querySelector('[data-mc-card-cta]');
+      if (isLoading) {
+        card.classList.add('is-loading', 'is-selected');
+        card.setAttribute('aria-busy', 'true');
+        card.disabled = true;
+        if (cta) {
+          cta.dataset.originalText = cta.textContent;
+          cta.textContent = 'Opening checkout…';
+        }
+        return;
+      }
+
+      card.classList.remove('is-loading');
+      card.removeAttribute('aria-busy');
+      card.disabled = false;
+      if (cta?.dataset.originalText) {
+        cta.textContent = cta.dataset.originalText;
+      }
+    };
+
+    const openPlanCheckout = async (card) => {
+      if (isProcessing || !card) return;
+
+      const variantId = card.dataset.variantId;
+      const sellingPlanId = card.dataset.sellingPlanId;
+      if (!variantId || !sellingPlanId) return;
+
+      isProcessing = true;
+      section.querySelectorAll('[data-mc-checkout-card]').forEach((item) => {
+        item.classList.toggle('is-selected', item === card);
+        item.disabled = item !== card;
+      });
+      setCardLoading(card, true);
+
+      try {
+        await fetch(route('cart/clear.js'), {
+          method: 'POST',
+          headers: { Accept: 'application/json' }
+        });
+
+        const response = await fetch(route('cart/add.js'), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            items: [
+              {
+                id: Number(variantId),
+                quantity: 1,
+                selling_plan: Number(sellingPlanId),
+                properties: {
+                  _source: 'Mentorship Circle landing page'
+                }
+              }
+            ]
+          })
+        });
+
+        if (!response.ok) {
+          let errorMessage = 'Unable to start checkout. Please try again.';
+          try {
+            const error = await response.json();
+            errorMessage = error.description || error.message || errorMessage;
+          } catch (error) {}
+          throw new Error(errorMessage);
+        }
+
+        window.location.href = checkoutUrl;
+      } catch (error) {
+        console.error(error);
+        alert(error.message || 'Unable to start checkout. Please try again.');
+        isProcessing = false;
+        section.querySelectorAll('[data-mc-checkout-card]').forEach((item) => {
+          item.disabled = false;
+          item.classList.remove('is-loading');
+          item.removeAttribute('aria-busy');
+          const cta = item.querySelector('[data-mc-card-cta]');
+          if (cta?.dataset.originalText) cta.textContent = cta.dataset.originalText;
+        });
+      }
+    };
+
+    section.querySelectorAll('[data-mc-checkout-card]').forEach((card) => {
+      card.addEventListener('click', () => openPlanCheckout(card));
+    });
+
+    section.querySelector('[data-mc-sticky-enroll]')?.addEventListener('click', (event) => {
+      const target = section.querySelector('#mc-plans-{{ section.id }}');
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Mentorship hero",
+  "tag": "section",
+  "class": "mc-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE EMBODY LAB · PRACTITIONER MENTORSHIP"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Be mentored by the people whose work shaped this field."
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>A monthly case supervision and mentorship program with Dr. Scott Lyons and guest faculty — Dr. Bessel van der Kolk, Dr. Arielle Schwartz, Kai Cheng Thom — for therapists, coaches, and somatic practitioners committed to the long work of mastery.</p>"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Enrollment note",
+      "default": "Founding member enrollment open"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Optional hero image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Mentorship Circle"
+    },
+    {
+      "type": "header",
+      "content": "Product and subscription"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Membership product"
+    },
+    {
+      "type": "text",
+      "id": "product_handle",
+      "label": "Fallback product handle",
+      "default": "mentorship-circle",
+      "info": "Used automatically when no product is selected in the theme editor."
+    },
+    {
+      "type": "text",
+      "id": "sticky_button_text",
+      "label": "Sticky button text",
+      "default": "Enroll now"
+    },
+    {
+      "type": "header",
+      "content": "Plan labels"
+    },
+    {
+      "type": "text",
+      "id": "monthly_label",
+      "label": "Monthly label",
+      "default": "Monthly"
+    },
+    {
+      "type": "text",
+      "id": "monthly_period",
+      "label": "Monthly period text",
+      "default": "/mo"
+    },
+    {
+      "type": "text",
+      "id": "monthly_cta",
+      "label": "Monthly card text",
+      "default": "Join Monthly →"
+    },
+    {
+      "type": "text",
+      "id": "quarterly_label",
+      "label": "Quarterly label",
+      "default": "Quarterly"
+    },
+    {
+      "type": "text",
+      "id": "quarterly_period",
+      "label": "Quarterly period text",
+      "default": "/quarter"
+    },
+    {
+      "type": "text",
+      "id": "quarterly_cta",
+      "label": "Quarterly card text",
+      "default": "Join Quarterly →"
+    },
+    {
+      "type": "text",
+      "id": "quarterly_badge",
+      "label": "Quarterly badge",
+      "default": "Best Value"
+    },
+    {
+      "type": "text",
+      "id": "generic_plan_cta",
+      "label": "Generic card text",
+      "default": "Choose plan →"
+    },
+    {
+      "type": "text",
+      "id": "fallback_monthly_price",
+      "label": "Fallback monthly price",
+      "default": "$147"
+    },
+    {
+      "type": "text",
+      "id": "fallback_quarterly_price",
+      "label": "Fallback quarterly price",
+      "default": "$349"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FDFAF4"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 84
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mentorship hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,203 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "mc_hero": {
+      "type": "embody-mentorship-hero",
+      "settings": {
+        "eyebrow": "THE EMBODY LAB \u00b7 PRACTITIONER MENTORSHIP",
+        "heading": "Be mentored by the people whose work shaped this field.",
+        "subheading": "<p>A monthly case supervision and mentorship program with Dr. Scott Lyons and guest faculty \u2014 Dr. Bessel van der Kolk, Dr. Arielle Schwartz, Kai Cheng Thom \u2014 for therapists, coaches, and somatic practitioners committed to the long work of mastery.</p>",
+        "note": "Founding member enrollment open",
+        "image_alt": "Mentorship Circle",
+        "monthly_label": "Monthly",
+        "monthly_period": "/mo",
+        "monthly_cta": "Join Monthly \u2192",
+        "quarterly_label": "Quarterly",
+        "quarterly_period": "/quarter",
+        "quarterly_cta": "Join Quarterly \u2192",
+        "quarterly_badge": "Best Value",
+        "generic_plan_cta": "Choose plan \u2192",
+        "fallback_monthly_price": "$147",
+        "fallback_quarterly_price": "$349",
+        "background_color": "#FDFAF4",
+        "padding_top": 64,
+        "padding_bottom": 84,
+        "sticky_button_text": "Enroll now"
+      }
+    },
+    "mc_includes": {
+      "type": "embody-program-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "tag": "Monthly \u00b7 90 min",
+            "title": "Monthly 90-Minute Live Case Supervision",
+            "description": "<p>Each month, a structured 90-minute supervision session led by Dr. Scott Lyons with rotating guest faculty including Dr. Bessel van der Kolk, Dr. Arielle Schwartz, and Kai Cheng Thom. Submit your cases through a private form opening one week before each session.</p>"
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "tag": "Quarterly",
+            "title": "Quarterly Mentorship Conversation",
+            "description": "<p>Four times a year, an open hour with the faculty \u2014 not for case work, but for the mentorship itself. The arc of your practice. How to sustain this work over decades. Come connect with the people who are now yours.</p>"
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "tag": "Public credibility",
+            "title": "Listing in The Embody Lab Practitioner Directory",
+            "description": "<p>A public listing in our official directory with the formal designation that you are an actively mentored practitioner of The Embody Lab faculty \u2014 visible to clients, colleagues, and referral partners. Included is a Therapist Directory membership ($24.95/month value). *Premium Listing feature anticipated to be available late June 2026.</p>"
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "tag": "On-demand",
+            "title": "A Recorded Somatic Therapy Session with Dr. Scott Lyons",
+            "description": "<p>A full somatic therapy session captured for study \u2014 pacing, attunement, intervention, repair. Watch the work at the level of nuance you cannot get from any textbook or lecture.</p>"
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "tag": "3-month access",
+            "title": "Three-Month Access to Session Recordings",
+            "description": "<p>Each supervision is recorded and available on replay for three months \u2014 so you can return to the moments that mattered and integrate at the pace your nervous system allows.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5"
+      ],
+      "settings": {
+        "eyebrow": "Inside the Program",
+        "heading": "What you receive as a mentorship member.",
+        "button_text": "Join the Circle",
+        "button_link": "#mc-hero",
+        "background_color": "#142333",
+        "text_color": "#FFFFFF",
+        "accent_color": "#C98552",
+        "border_color": "#334355",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "mc_faq": {
+      "type": "embody-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What are the dates & times of the Mentorship Circle?",
+            "answer": "<p>Tuesday, June 23 \u2014 2pm to 3:30pm ET (Faculty: Dr. Scott Lyons)</p><p>Tuesday, July 28 \u2014 2pm to 3:30pm ET</p><p>Tuesday, August 25 \u2014 2pm to 3:30pm ET</p><p>Tuesday, September 29 \u2014 2pm to 3:30pm ET</p><p>More dates to be announced. Faculty will be announced at the beginning of each month at the latest.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will each faculty member be live every month?",
+            "answer": "<p>Our faculty rotates monthly \u2014 sometimes one guest faculty member, sometimes two. We cannot guarantee which faculty will be present in any given session. Faculty will be announced at the beginning of each month at the latest. The names listed above represent a sample of who is joining in the near future, and more faculty will be added to the rotation over time.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "I already have so many trainings I haven't fully integrated.",
+            "answer": "<p>That's exactly why this exists. This is not another training. It is the integration layer \u2014 the place where the trainings you've already done finally land in your body, your cases, and your practice.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if my case doesn't get selected?",
+            "answer": "<p>Selection ensures faculty can hold each case with the depth it deserves. But the value is not contingent on being selected. Watching faculty work with another practitioner's case is often where the deepest learning happens.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How is this different from local supervision?",
+            "answer": "<p>Local supervision is essential, and this does not replace it. What this offers is the layer most local supervision cannot: senior faculty at the leading edge of somatic and trauma-informed work, with clinicians whose books are on your shelf.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "I'm not sure I'm 'advanced' enough.",
+            "answer": "<p>You don't need to be advanced. You need to be serious. We hold a range of experience levels intentionally, because seasoned and newer practitioners sharpen each other in ways homogeneous groups never can.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are sessions confidential?",
+            "answer": "<p>Yes. Case submissions follow standard de-identification practice. Recordings are accessible only to active members and only for the three-month window.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if it isn't right for me?",
+            "answer": "<p>You can pause or cancel your membership at any time. We'd rather have members who actively choose this each month than members who feel obligated.</p>"
+          }
+        },
+        "faq_9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if I am already a member of the Therapist Directory?",
+            "answer": "<p>We are working on a way to merge your accounts automatically, but in the meantime, please email us at info@theembodylab.com after your purchase and we will merge your accounts and remove any future recurring subscriptions for the Therapist Directory. Please note, no refunds will be given. If you cancel your Mentorship Circle membership, your listing will also be removed including your Therapist Directory membership. You will have to enroll in the Therapist Directory again, separately.</p>"
+          }
+        },
+        "faq_10": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if I am already an Embody Lab member?",
+            "answer": "<p>We deeply appreciate your ongoing support and your commitment to this work. The Mentorship Circle is a separate membership level \u2014 it is not included in your existing Embody Lab membership, and the two memberships will remain separate. If you have questions about your current membership, please reach out to us at info@theembodylab.com.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "faq_10"
+      ],
+      "settings": {
+        "eyebrow": "Frequently Asked Questions",
+        "heading": "Questions you might be holding.",
+        "background_color": "#FDFAF4",
+        "text_color": "#14202E",
+        "muted_text_color": "#4A5568",
+        "accent_color": "#C78A5C",
+        "border_color": "#EDE8DA",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "mc_hero",
+    "mc_includes",
+    "mc_faq"
+  ]
+}
