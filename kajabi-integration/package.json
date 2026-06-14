@@ -1,0 +1,17 @@
+{
+  "name": "embody-shopify-kajabi-integration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shopify orders/paid webhook handler that grants Kajabi Offer access for The Embody Lab Mentorship Circle.",
+  "scripts": {
+    "dev": "node --env-file=.env src/server.js",
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
